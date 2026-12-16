@@ -30,6 +30,10 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
 
+    concurrency:
+      group: deploy
+      cancel-in-progress: false
+
     runs-on: ubuntu-26.04
     steps:
       - name: Deploy to GitHub Pages
